@@ -1,0 +1,35 @@
+import cors from 'cors';
+import cookieParser from 'cookie-parser';
+import express from 'express';
+import helmet from 'helmet';
+import morgan from 'morgan';
+import authRoutes from './routes/auth.routes.js';
+import { errorHandler, notFound } from './middleware/error.middleware.js';
+
+const app = express();
+const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
+
+app.use(helmet());
+app.use(cors({ origin: clientUrl, credentials: true }));
+app.use(express.json({ limit: '100kb' }));
+app.use(express.urlencoded({ extended: true, limit: '100kb' }));
+app.use(cookieParser());
+
+if (process.env.NODE_ENV !== 'test') {
+  app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev'));
+}
+
+app.get('/api/v1/health', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'DhanSarthi API is running.',
+    data: { environment: process.env.NODE_ENV || 'development' },
+  });
+});
+
+app.use('/api/v1/auth', authRoutes);
+
+app.use(notFound);
+app.use(errorHandler);
+
+export default app;
