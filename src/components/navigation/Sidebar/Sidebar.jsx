@@ -1,21 +1,22 @@
-import { LayoutDashboard, Settings, User } from 'lucide-react';
-import { NavLink } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Bell, BookOpen, BriefcaseBusiness, Camera, ChevronDown, CircleDollarSign, FileBarChart, Landmark, LayoutDashboard, LogOut, PiggyBank, ReceiptText, Settings, ShieldCheck, TrendingUp, User, WalletCards } from 'lucide-react';
+import { NavLink, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import { useAuth } from '../../../hooks/useAuth';
 
-const navigationItems = [
-  { label: 'Dashboard', to: '/dashboard', icon: LayoutDashboard },
-  { label: 'Profile', to: '/profile', icon: User },
-  { label: 'Settings', to: '/settings', icon: Settings },
-];
+const primaryItems = [{ label: 'Dashboard', to: '/working-professional', icon: LayoutDashboard }];
+const profileItems = [{ label: 'Complete Profile', to: '/working-professional/profile', icon: User }];
+const financeItems = [{ label: 'Income', to: '/working-professional/finances/income', icon: CircleDollarSign }, { label: 'Expenses', to: '/working-professional/finances/expenses', icon: ReceiptText }, { label: 'Assets', to: '/working-professional/finances/assets', icon: Landmark }, { label: 'Liabilities', to: '/working-professional/finances/liabilities', icon: WalletCards }];
+const investmentItems = [{ label: 'SIP', to: '/working-professional/investments/sip', icon: TrendingUp }, { label: 'Mutual Funds', to: '/working-professional/investments/mutual-funds', icon: PiggyBank }, { label: 'Fixed Deposits', to: '/working-professional/investments/fixed-deposits', icon: Landmark }, { label: 'Insurance', to: '/working-professional/investments/insurance', icon: ShieldCheck }];
+const utilityItems = [{ label: 'Budget Planner', to: '/working-professional/budget', icon: WalletCards }, { label: 'Financial Reports', to: '/working-professional/reports', icon: FileBarChart }, { label: 'AI Advisor', to: '/working-professional/ai-advisor', icon: BriefcaseBusiness }, { label: 'Financial Learning', to: '/working-professional/learning', icon: BookOpen }, { label: 'Notifications', to: '/working-professional/notifications', icon: Bell }, { label: 'Settings', to: '/working-professional/settings', icon: Settings }];
 
-export const Sidebar = () => (
-  <aside className="border-r border-slate-200 bg-white p-4 md:min-h-screen md:w-60">
-    <nav aria-label="Dashboard navigation" className="flex gap-2 md:flex-col">
-      {navigationItems.map(({ label, to, icon: Icon }) => (
-        <NavLink className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-slate-700" key={to} to={to}>
-          <Icon aria-hidden="true" size={18} />
-          <span>{label}</span>
-        </NavLink>
-      ))}
-    </nav>
-  </aside>
-);
+const NavItem = ({ item, nested = false }) => { const Icon = item.icon; return <NavLink end={item.to === '/working-professional'} to={item.to} className={({ isActive }) => `group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${nested ? 'ml-2 text-xs' : ''} ${isActive ? 'bg-emerald-50 text-emerald-700' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'}`}><Icon size={nested ? 15 : 17} className="shrink-0" /><span>{item.label}</span></NavLink>; };
+const CollapsibleGroup = ({ label, icon: Icon, items, open, onToggle }) => <div><button onClick={onToggle} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 hover:text-slate-900"><Icon size={17} /><span className="flex-1 text-left">{label}</span><ChevronDown size={16} className={`transition ${open ? 'rotate-180' : ''}`} /></button><AnimatePresence>{open && <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden pt-1">{items.map((item) => <NavItem item={item} nested key={item.to} />)}</motion.div>}</AnimatePresence></div>;
+
+export const Sidebar = () => {
+  const navigate = useNavigate();
+  const { logout } = useAuth();
+  const [profileOpen, setProfileOpen] = useState(false); const [financeOpen, setFinanceOpen] = useState(false); const [investmentsOpen, setInvestmentsOpen] = useState(false); const [mobileOpen, setMobileOpen] = useState(false);
+  const handleLogout = async () => { await logout(); navigate('/login', { replace: true }); };
+  return <aside className="border-b border-slate-200 bg-white md:min-h-screen md:w-72 md:shrink-0 md:border-b-0 md:border-r"><div className="p-4 md:p-5"><div className="flex items-center justify-between md:block"><div className="flex items-center gap-3"><div className="group relative"><span className="grid h-11 w-11 place-items-center rounded-full bg-emerald-100 text-sm font-extrabold text-emerald-700 ring-2 ring-white shadow-sm">AS</span><button aria-label="Update profile picture" className="absolute inset-0 grid place-items-center rounded-full bg-slate-900/60 text-white opacity-0 transition group-hover:opacity-100"><Camera size={16} /></button></div><div><p className="text-sm font-bold text-slate-900">Aditi Sharma</p><span className="mt-1 inline-flex rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">Working Professional</span></div></div><button onClick={() => setMobileOpen(!mobileOpen)} className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 md:hidden"><ChevronDown size={19} className={`transition ${mobileOpen ? 'rotate-180' : ''}`} /></button></div><div className="mt-4 hidden md:block"><div className="flex justify-between text-[11px] font-semibold text-slate-500"><span>Profile completion</span><span className="text-emerald-600">75%</span></div><div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-100"><div className="h-full w-3/4 rounded-full bg-emerald-500" /></div></div><div className={`${mobileOpen ? 'block' : 'hidden'} mt-4 md:mt-6 md:block`}><nav aria-label="Working professional navigation" className="space-y-1">{primaryItems.map((item) => <NavItem item={item} key={item.to} />)}<CollapsibleGroup label="Profile" icon={User} items={profileItems} open={profileOpen} onToggle={() => setProfileOpen(!profileOpen)} /><CollapsibleGroup label="Manage Finances" icon={WalletCards} items={financeItems} open={financeOpen} onToggle={() => setFinanceOpen(!financeOpen)} /><CollapsibleGroup label="Investments" icon={TrendingUp} items={investmentItems} open={investmentsOpen} onToggle={() => setInvestmentsOpen(!investmentsOpen)} />{utilityItems.map((item) => <NavItem item={item} key={item.to} />)}<button onClick={handleLogout} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-rose-600 transition hover:bg-rose-50"><LogOut size={17} /><span>Logout</span></button></nav></div></div></aside>;
+};

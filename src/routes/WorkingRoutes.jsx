@@ -1,20 +1,26 @@
 import { Route } from 'react-router-dom';
-import { FutureGoal } from '../pages/WorkingProfessional/FutureGoal/FutureGoal';
-import { WorkingInsurance } from '../pages/WorkingProfessional/Insurance/Insurance';
-import { InvestmentSaving } from '../pages/WorkingProfessional/InvestmentSaving/InvestmentSaving';
-import { WorkingLoan } from '../pages/WorkingProfessional/Loan/Loan';
-import { SalaryManagement } from '../pages/WorkingProfessional/SalaryManagement/SalaryManagement';
-import { TaxSaving } from '../pages/WorkingProfessional/TaxSaving/TaxSaving';
-import { WorkingDashboard } from '../pages/WorkingProfessional/WorkingDashboard';
+import {
+  AiAdvisor, BudgetPlanner, CompleteProfile, Dashboard, FinancePage, InvestmentsPage,
+  Learning, Notifications, Reports, SettingsPage,
+} from '../pages/WorkingProfessional/WorkingProfessionalModule';
 
 export const WorkingRoutes = () => (
   <>
-    <Route element={<WorkingDashboard />} path="/working-professional" />
-    <Route element={<WorkingLoan />} path="/working-professional/loan" />
-    <Route element={<TaxSaving />} path="/working-professional/tax-saving" />
-    <Route element={<InvestmentSaving />} path="/working-professional/investment-saving" />
-    <Route element={<SalaryManagement />} path="/working-professional/salary-management" />
-    <Route element={<WorkingInsurance />} path="/working-professional/insurance" />
-    <Route element={<FutureGoal />} path="/working-professional/future-goal" />
+    <Route element={<Dashboard />} path="/working-professional" />
+    <Route element={<CompleteProfile />} path="/working-professional/profile" />
+    <Route element={<FinancePage type="income" />} path="/working-professional/finances/income" />
+    <Route element={<FinancePage type="expenses" />} path="/working-professional/finances/expenses" />
+    <Route element={<FinancePage type="assets" />} path="/working-professional/finances/assets" />
+    <Route element={<FinancePage type="liabilities" />} path="/working-professional/finances/liabilities" />
+    <Route element={<InvestmentsPage type="sip" />} path="/working-professional/investments/sip" />
+    <Route element={<InvestmentsPage type="mutualFunds" />} path="/working-professional/investments/mutual-funds" />
+    <Route element={<InvestmentsPage type="fixedDeposits" />} path="/working-professional/investments/fixed-deposits" />
+    <Route element={<InvestmentsPage type="insurance" />} path="/working-professional/investments/insurance" />
+    <Route element={<BudgetPlanner />} path="/working-professional/budget" />
+    <Route element={<Reports />} path="/working-professional/reports" />
+    <Route element={<AiAdvisor />} path="/working-professional/ai-advisor" />
+    <Route element={<Learning />} path="/working-professional/learning" />
+    <Route element={<Notifications />} path="/working-professional/notifications" />
+    <Route element={<SettingsPage />} path="/working-professional/settings" />
   </>
 );
