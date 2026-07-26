@@ -11,7 +11,6 @@ import { NotFound } from '../pages/NotFound/NotFound';
 import { Profile } from '../pages/Profile/Profile';
 import { Settings } from '../pages/Settings/Settings';
 import { BusinessRoutes } from './BusinessRoutes';
-import { FamilyRoutes } from './FamilyRoutes';
 import { FinancialLiteracyRoutes } from './FinancialLiteracyRoutes';
 import { LegalSupportRoutes } from './LegalSupportRoutes';
 import { StudentRoutes } from './StudentRoutes';
@@ -33,7 +32,6 @@ export const AppRoutes = () => (
         {StudentRoutes()}
         {WorkingRoutes()}
         {BusinessRoutes()}
-        {FamilyRoutes()}
         {FinancialLiteracyRoutes()}
         {LegalSupportRoutes()}
         <Route element={<Profile />} path="/profile" />
