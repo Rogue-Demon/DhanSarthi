@@ -13,7 +13,9 @@ export const connectDatabase = async () => {
   });
 
   try {
-    await mongoose.connect(MONGO_URI);
+    await mongoose.connect(MONGO_URI, {
+      serverSelectionTimeoutMS:30000,
+    });
     console.info(`MongoDB connected: ${mongoose.connection.host}`);
     return true;
   } catch (error) {
