@@ -4,15 +4,22 @@ export const connectDatabase = async () => {
   const { MONGO_URI } = process.env;
 
   if (!MONGO_URI) {
-    throw new Error('MONGO_URI is required to start the server.');
+    console.warn('MONGO_URI is not configured. Starting without a database connection.');
+    return false;
   }
 
   mongoose.connection.on('error', (error) => {
     console.error(`MongoDB connection error: ${error.message}`);
   });
 
-  await mongoose.connect(MONGO_URI);
-  console.info(`MongoDB connected: ${mongoose.connection.host}`);
+  try {
+    await mongoose.connect(MONGO_URI);
+    console.info(`MongoDB connected: ${mongoose.connection.host}`);
+    return true;
+  } catch (error) {
+    console.warn(`MongoDB connection failed: ${error.message}. Starting without a database connection.`);
+    return false;
+  }
 };
 
 export const disconnectDatabase = async () => {

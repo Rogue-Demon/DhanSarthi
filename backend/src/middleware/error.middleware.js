@@ -22,6 +22,11 @@ export const errorHandler = (error, req, res, next) => {
     errors = Object.values(error.errors).map((item) => ({ field: item.path, message: item.message }));
   }
 
+  if (error.name === 'MongoServerSelectionError' || error.name === 'MongooseServerSelectionError' || error.message?.includes('ECONNREFUSED') || error.message?.includes('querySrv')) {
+    statusCode = 503;
+    message = 'The database is currently unavailable. Please try again later.';
+  }
+
   const isProduction = process.env.NODE_ENV === 'production';
 
   if (!isProduction) {

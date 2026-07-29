@@ -2,13 +2,30 @@ import 'dotenv/config';
 import app from './app.js';
 import { connectDatabase, disconnectDatabase } from './config/db.js';
 
-const port = Number(process.env.PORT) || 5000;
+const requestedPort = Number(process.env.PORT) || 5000;
 let server;
 
-const startServer = async () => {
+const startServer = async (port = requestedPort) => {
   await connectDatabase();
   server = app.listen(port, () => {
     console.info(`DhanSarthi API listening on port ${port}`);
+  });
+
+  server.on('error', (error) => {
+    if (error.code === 'EADDRINUSE' && port === requestedPort) {
+      const fallbackPort = port + 1;
+      console.warn(`Port ${port} is busy. Trying ${fallbackPort} instead.`);
+      server.close(() => {
+        startServer(fallbackPort).catch((startError) => {
+          console.error(`Unable to start DhanSarthi API: ${startError.message}`);
+          process.exit(1);
+        });
+      });
+      return;
+    }
+
+    console.error(error);
+    process.exit(1);
   });
 };
 
