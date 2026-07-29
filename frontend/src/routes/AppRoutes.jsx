@@ -2,19 +2,19 @@ import { Route, Routes } from 'react-router-dom';
 import { ProtectedRoute } from '../components/auth/ProtectedRoute/ProtectedRoute';
 import { AuthLayout } from '../layouts/AuthLayout';
 import { DashboardLayout } from '../layouts/DashboardLayout';
+import { Dashboard } from '../pages/Dashboard/Dashboard';
 import { ForgotPassword } from '../pages/Auth/ForgotPassword';
 import { Login } from '../pages/Auth/Login';
 import { Register } from '../pages/Auth/Register';
-import { Dashboard } from '../pages/Dashboard/Dashboard';
 import { Landing } from '../pages/Landing/Landing';
 import { NotFound } from '../pages/NotFound/NotFound';
 import { Profile } from '../pages/Profile/Profile';
 import { Settings } from '../pages/Settings/Settings';
+import { StudentRoutes } from './StudentRoutes';
+import { WorkingRoutes } from './WorkingRoutes';
 import { BusinessRoutes } from './BusinessRoutes';
 import { FinancialLiteracyRoutes } from './FinancialLiteracyRoutes';
 import { LegalSupportRoutes } from './LegalSupportRoutes';
-import { StudentRoutes } from './StudentRoutes';
-import { WorkingRoutes } from './WorkingRoutes';
 
 export const AppRoutes = () => (
   <Routes>
