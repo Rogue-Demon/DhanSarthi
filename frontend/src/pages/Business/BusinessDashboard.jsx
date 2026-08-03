@@ -1,3 +1,3 @@
-import { EmptyState } from '../../components/common/EmptyState/EmptyState';
+import { RoleDashboard } from '../../components/dashboard/RoleDashboard';
 
-export const BusinessDashboard = () => <EmptyState description="Business finance dashboard placeholder." title="Business Finance" />;
+export const BusinessDashboard = () => <RoleDashboard role="business" />;

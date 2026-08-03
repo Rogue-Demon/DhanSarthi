@@ -1,11 +1,12 @@
 import { Route, Routes } from 'react-router-dom';
 import { ProtectedRoute } from '../components/auth/ProtectedRoute/ProtectedRoute';
+import { RoleRoute } from '../components/auth/RoleRoute/RoleRoute';
+import { DashboardRedirect } from '../components/auth/DashboardRedirect/DashboardRedirect';
 import { AuthLayout } from '../layouts/AuthLayout';
 import { DashboardLayout } from '../layouts/DashboardLayout';
 import { ForgotPassword } from '../pages/Auth/ForgotPassword';
 import { Login } from '../pages/Auth/Login';
 import { Register } from '../pages/Auth/Register';
-import { Dashboard } from '../pages/Dashboard/Dashboard';
 import { Landing } from '../pages/Landing/Landing';
 import { NotFound } from '../pages/NotFound/NotFound';
 import { Profile } from '../pages/Profile/Profile';
@@ -28,10 +29,17 @@ export const AppRoutes = () => (
 
     <Route element={<ProtectedRoute />}>
       <Route element={<DashboardLayout />}>
-        <Route element={<Dashboard />} path="/dashboard" />
-        {StudentRoutes()}
-        {WorkingRoutes()}
-        {BusinessRoutes()}
+        <Route element={<DashboardRedirect />} index />
+        <Route element={<DashboardRedirect />} path="/dashboard" />
+        <Route element={<RoleRoute allowedRoles={['student']} />}>
+          {StudentRoutes()}
+        </Route>
+        <Route element={<RoleRoute allowedRoles={['working-professional']} />}>
+          {WorkingRoutes()}
+        </Route>
+        <Route element={<RoleRoute allowedRoles={['business']} />}>
+          {BusinessRoutes()}
+        </Route>
         {FinancialLiteracyRoutes()}
         {LegalSupportRoutes()}
         <Route element={<Profile />} path="/profile" />

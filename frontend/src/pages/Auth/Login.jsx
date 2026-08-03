@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRight, Chrome } from 'lucide-react';
 import { AuthButton, AuthCard, AuthField } from '../../components/auth/AuthFormElements';
 import { useAuth } from '../../hooks/useAuth';
+import { getDashboardPath } from '../../utils/dashboardPaths';
 
 export const Login = () => {
   const navigate = useNavigate();
@@ -11,7 +12,7 @@ export const Login = () => {
   const [credentials, setCredentials] = useState({ email: '', password: '' });
   const [formError, setFormError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const destination = location.state?.from?.pathname || '/dashboard';
+  const destination = location.state?.from?.pathname;
 
   const updateField = (event) => setCredentials((current) => ({ ...current, [event.target.name]: event.target.value }));
 
@@ -21,8 +22,8 @@ export const Login = () => {
     setIsSubmitting(true);
 
     try {
-      await login({ email: credentials.email.trim(), password: credentials.password });
-      navigate(destination, { replace: true });
+      const authenticatedUser = await login({ email: credentials.email.trim(), password: credentials.password });
+      navigate(destination && destination !== '/dashboard' ? destination : getDashboardPath(authenticatedUser.role), { replace: true });
     } catch (error) {
       setFormError(error.message);
     } finally {

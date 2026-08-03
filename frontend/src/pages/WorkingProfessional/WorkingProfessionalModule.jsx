@@ -2,9 +2,9 @@ import React from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Activity, ArrowDownRight, ArrowRight, ArrowUpRight, Banknote, Bell, BookOpen,
-  BriefcaseBusiness, Building2, CalendarDays, Camera, Car, ChevronDown, CircleDollarSign,
+  Building2, CalendarDays, ChevronDown,
   CreditCard, Download, FileBarChart, HeartPulse, Home, Landmark, Lightbulb,
-  LineChart, Minus, MoreHorizontal, PiggyBank, Plus, ReceiptText, ShieldCheck,
+  LineChart, MoreHorizontal, PiggyBank, Plus, ReceiptText, ShieldCheck,
   Sparkles, Target, TrendingUp, Umbrella, UserRound, WalletCards,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -20,6 +20,7 @@ const money = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR
 const formatMoney = (value) => money.format(value);
 // Keep the color variants used by the data-driven timeline and budget bars available to Tailwind's scanner.
 const generatedToneClasses = 'bg-emerald-50 text-emerald-600 bg-sky-50 text-sky-600 bg-amber-50 text-amber-600 bg-violet-50 text-violet-600 bg-rose-50 text-rose-600 bg-emerald-500 bg-sky-500 bg-amber-500 bg-violet-500 bg-rose-500';
+void generatedToneClasses;
 
 const SectionTitle = ({ eyebrow, title, text, action }) => (
   <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -36,7 +37,7 @@ const PrimaryButton = ({ children, className = '', ...props }) => (
   <button className={`inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-slate-900/15 transition hover:-translate-y-0.5 hover:bg-emerald-600 ${className}`} {...props}>{children}</button>
 );
 
-const SoftCard = ({ children, className = '', ...props }) => (
+const SoftCard = ({ children, className = '' }) => (
   <motion.section {...motionProps} className={`rounded-2xl border border-slate-200 bg-white ${className}`}>
     {children}
   </motion.section>

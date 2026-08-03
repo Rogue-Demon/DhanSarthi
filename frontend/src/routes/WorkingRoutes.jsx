@@ -1,13 +1,15 @@
 import { Route } from 'react-router-dom';
+import { RoleDashboard } from '../components/dashboard/RoleDashboard';
+import { Profile } from '../pages/Profile/Profile';
 import {
-  AiAdvisor, BudgetPlanner, CompleteProfile, Dashboard, FinancePage, InvestmentsPage,
+  AiAdvisor, BudgetPlanner, FinancePage, InvestmentsPage,
   Learning, Notifications, Reports, SettingsPage,
 } from '../pages/WorkingProfessional/WorkingProfessionalModule';
 
 export const WorkingRoutes = () => (
   <>
-    <Route element={<Dashboard />} path="/working-professional" />
-    <Route element={<CompleteProfile />} path="/working-professional/profile" />
+    <Route element={<RoleDashboard role="working-professional" />} path="/working-professional" />
+    <Route element={<Profile />} path="/working-professional/profile" />
     <Route element={<FinancePage type="income" />} path="/working-professional/finances/income" />
     <Route element={<FinancePage type="expenses" />} path="/working-professional/finances/expenses" />
     <Route element={<FinancePage type="assets" />} path="/working-professional/finances/assets" />

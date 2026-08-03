@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView, useScroll, useSpring } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import {
-  ArrowRight, BadgeCheck, BarChart3, BookOpen, Bot, BriefcaseBusiness, Building2,
-  Check, ChevronDown, GraduationCap, Landmark, LineChart, Menu,
+  ArrowRight, BadgeCheck, BookOpen, Bot, BriefcaseBusiness, Building2,
+  ChevronDown, GraduationCap, Landmark, LineChart, Menu,
   PiggyBank, Play, Scale, ShieldCheck, Sparkles, Target, TrendingUp, Users,
   WalletCards, Wheat, X,
 } from 'lucide-react';
