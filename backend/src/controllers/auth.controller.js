@@ -1,5 +1,6 @@
 import { User } from '../models/User.js';
 import { authCookieOptions, generateToken } from '../utils/generateToken.js';
+import { findOrCreateProfile } from '../services/profile.service.js';
 
 const publicUser = (user) => user.toJSON();
 
@@ -14,6 +15,10 @@ export const register = async (req, res) => {
   }
 
   const user = await User.create({ fullName, email, phone, password, role });
+
+  // Automatically create a profile for the new user
+  await findOrCreateProfile(user._id, role, {});
+
   const token = generateToken(user);
 
   res
@@ -50,4 +55,22 @@ export const logout = (req, res) => {
 
 export const getCurrentUser = (req, res) => {
   res.status(200).json({ success: true, message: 'Current user retrieved.', data: { user: publicUser(req.user) } });
+};
+
+export const updateCurrentUser = async (req, res) => {
+  const { _id } = req.user;
+  const { fullName, phone, profileImage } = req.body;
+
+  const updateData = {};
+  if (fullName !== undefined) updateData.fullName = fullName;
+  if (phone !== undefined) updateData.phone = phone;
+  if (profileImage !== undefined) updateData.profileImage = profileImage;
+
+  const user = await User.findByIdAndUpdate(_id, { $set: updateData }, { new: true, runValidators: true });
+
+  res.status(200).json({
+    success: true,
+    message: 'Account updated successfully.',
+    data: { user: publicUser(user) },
+  });
 };

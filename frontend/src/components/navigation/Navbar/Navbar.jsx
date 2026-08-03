@@ -17,6 +17,7 @@ export const Navbar = ({ dashboard = false }) => {
           <span className="hidden sm:block">{user?.fullName || 'My profile'}</span>
           <span className="hidden text-xs font-medium text-slate-400 lg:block">{getRoleLabel(user?.role)}</span>
         </NavLink>
+
       ) : (
         <div className="flex items-center gap-4 text-sm text-slate-700"><NavLink to="/login">Login</NavLink><NavLink to="/register">Register</NavLink></div>
       )}

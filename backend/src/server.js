@@ -1,12 +1,23 @@
 import 'dotenv/config';
 import app from './app.js';
 import { connectDatabase, disconnectDatabase } from './config/db.js';
+import { initializeGemini } from './services/gemini.service.js';
 
 const requestedPort = Number(process.env.PORT) || 5000;
 let server;
 
 const startServer = async (port = requestedPort) => {
   await connectDatabase();
+  
+  // Initialize Gemini AI
+  try {
+    initializeGemini();
+    console.info('Gemini AI initialized successfully');
+  } catch (error) {
+    console.warn(`Warning: Gemini AI initialization failed: ${error.message}`);
+    console.warn('Chat features will be disabled until GEMINI_API_KEY is configured.');
+  }
+  
   server = app.listen(port, () => {
     console.info(`DhanSarthi API listening on port ${port}`);
   });

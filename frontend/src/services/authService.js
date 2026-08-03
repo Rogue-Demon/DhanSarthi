@@ -5,4 +5,5 @@ export const authService = {
   login: (payload) => api.post('/auth/login', payload),
   logout: () => api.post('/auth/logout'),
   getCurrentUser: () => api.get('/auth/me'),
+  updateCurrentUser: (payload) => api.put('/auth/me', payload),
 };
