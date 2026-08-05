@@ -150,8 +150,7 @@ export const processChatMessage = async (userId, userMessage, onChunk, onComplet
 
     // Prepare messages for Gemini
     // Use systemInstruction for system prompt (newer API format)
-    const model = getGeminiModel('gemini-1.5-flash');
-    
+    const model = getGeminiModel('gemini-3.5-flash');
     // Configure the model with system instruction
     const generationConfig = {
       systemInstruction: systemPrompt,

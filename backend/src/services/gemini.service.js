@@ -30,11 +30,8 @@ export const getGeminiInstance = () => {
 /**
  * Get the generative model with configuration.
  */
-export const getGeminiModel = (modelName = 'gemini-1.5-flash') => {
-  const genAI = getGeminiInstance();
-  const model = genAI.models.get(modelName);
-
-  return model;
+export const getGeminiModel = (modelName = 'gemini-3.5-flash') => {
+  return modelName;
 };
 
 /**
@@ -48,25 +45,30 @@ export const streamGeminiResponse = async (model, contents, systemInstruction, o
       console.log('📤 First item:', JSON.stringify(contents[0], null, 2));
     }
     
-    // Configure the chat with system instruction if provided
+    const genAI = getGeminiInstance();
+
+    // Configure the request with system instruction if provided
     const config = {
       ...(systemInstruction && { systemInstruction }),
     };
-    
-    const result = await model.generateContentStream({
+
+    // generateContentStream returns an AsyncGenerator directly
+    const stream = await genAI.models.generateContentStream({
+      model,
       contents,
-      ...config,
+      config,
     });
 
-    for await (const chunk of result) {
+    for await (const chunk of stream) {
       const chunkText = chunk.text;
+
       if (onChunk && chunkText) {
         onChunk(chunkText);
       }
     }
 
     if (onComplete) {
-      onComplete();
+      await onComplete();
     }
   } catch (error) {
     if (onError) {
@@ -82,14 +84,18 @@ export const streamGeminiResponse = async (model, contents, systemInstruction, o
  */
 export const getGeminiResponse = async (model, contents, systemInstruction) => {
   try {
+    const genAI = getGeminiInstance();
+
     const config = {
       ...(systemInstruction && { systemInstruction }),
     };
-    
-    const result = await model.generateContent({
+
+    const result = await genAI.models.generateContent({
+      model,
       contents,
-      ...config,
+      config,
     });
+    
     return result.text;
   } catch (error) {
     throw new Error(`Gemini API error: ${error.message}`);

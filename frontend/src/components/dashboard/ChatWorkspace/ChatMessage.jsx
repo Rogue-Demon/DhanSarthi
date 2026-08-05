@@ -1,4 +1,4 @@
-import { User, Bot, Copy, RefreshCw, Check, TrendingUp, TrendingDown, AlertCircle, CheckCircle, Target, DollarSign } from 'lucide-react';
+   import { User, Bot, Copy, RefreshCw, Check, TrendingUp, TrendingDown, AlertCircle, CheckCircle, Target, DollarSign } from 'lucide-react';
 import { useState } from 'react';
 
 export const ChatMessage = ({ message, onRegenerate, isLastAssistantMessage }) => {
@@ -37,7 +37,15 @@ export const ChatMessage = ({ message, onRegenerate, isLastAssistantMessage }) =
 
           {/* Message Text with enhanced Markdown rendering */}
           <div className="text-sm leading-relaxed">
-            {renderEnhancedMarkdown(message.content, isUser)}
+            {isUser ? (
+              <span className="whitespace-pre-wrap break-words">{message.content}</span>
+            ) : (
+              <div
+                dangerouslySetInnerHTML={{
+                  __html: renderEnhancedMarkdown(message.content, isUser),
+                }}
+              />
+            )}
           </div>
 
           {/* Enhanced streaming indicator with typing animation */}
@@ -83,11 +91,11 @@ export const ChatMessage = ({ message, onRegenerate, isLastAssistantMessage }) =
 const renderEnhancedMarkdown = (text, isUser) => {
   if (!text) return '';
 
-  // Escape HTML
+  // Escape HTML to prevent XSS from raw HTML in AI responses
   let html = text
-    .replace(/&/g, '&')
-    .replace(/</g, '<')
-    .replace(/>/g, '>');
+    .replace(/&/g, String.fromCharCode(38, 97, 109, 112, 59))   // &
+    .replace(/</g, String.fromCharCode(38, 108, 116, 59))        // <
+    .replace(/>/g, String.fromCharCode(38, 103, 116, 59));       // >
 
   // Code blocks with syntax highlighting
   html = html.replace(/```(\w+)?\n([\s\S]*?)```/g, (match, lang, code) => {
