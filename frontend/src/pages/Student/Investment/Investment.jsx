@@ -1,3 +1,4 @@
-import { EmptyState } from '../../../components/common/EmptyState/EmptyState';
+import { TrendingUp } from 'lucide-react';
+import { StudentPageShell } from '../StudentPageShell';
 
-export const StudentInvestment = () => <EmptyState description="Student investment placeholder." title="Student Investment" />;
+export const StudentInvestment = () => <StudentPageShell icon={TrendingUp} description="Student investment placeholder." title="Student Investment" />;

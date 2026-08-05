@@ -68,7 +68,7 @@ export const StudentDashboard = () => {
 
   // Show partial data view even if some requests failed
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-7xl space-y-6">
       {/* Welcome Header */}
       <div>
         <h1 className="text-2xl font-bold text-slate-900">Welcome!</h1>
@@ -87,7 +87,7 @@ export const StudentDashboard = () => {
 
       {/* Chat Workspace - Fixed/Centered Layout */}
       <div className="flex justify-center">
-        <div className="w-full max-w-4xl">
+        <div className="w-full max-w-5xl">
           <ChatWorkspace
             messages={messages}
             isLoading={isChatLoading}

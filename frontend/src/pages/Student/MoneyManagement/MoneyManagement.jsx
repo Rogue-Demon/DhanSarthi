@@ -1,5 +1,6 @@
-import { EmptyState } from '../../../components/common/EmptyState/EmptyState';
+import { WalletCards } from 'lucide-react';
+import { StudentPageShell } from '../StudentPageShell';
 
 export const StudentMoneyManagement = () => (
-  <EmptyState description="Student money management placeholder." title="Student Money Management" />
+  <StudentPageShell icon={WalletCards} description="Student money management placeholder." title="Student Money Management" />
 );

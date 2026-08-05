@@ -54,9 +54,9 @@ export const ChatWorkspace = ({
   // Welcome Screen with Financial Overview
   if (showWelcome && messages.length === 0) {
     return (
-      <div className="flex h-full flex-col rounded-xl border border-slate-200 bg-white">
+      <div className="flex min-h-[620px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+        <div className="flex items-center justify-between border-b border-slate-100 bg-gradient-to-r from-emerald-50/80 via-white to-white px-6 py-4">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-teal-600">
               <Sparkles className="text-white" size={20} />
@@ -165,9 +165,9 @@ export const ChatWorkspace = ({
 
   // Regular Chat View
   return (
-    <div className="flex h-full flex-col rounded-xl border border-slate-200 bg-white">
+    <div className="flex min-h-[620px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+      <div className="flex items-center justify-between border-b border-slate-100 bg-gradient-to-r from-emerald-50/80 via-white to-white px-6 py-4">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-teal-600">
             <Sparkles className="text-white" size={20} />
